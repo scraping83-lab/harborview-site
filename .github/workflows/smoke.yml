@@ -1,0 +1,35 @@
+name: Smoke tests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - name: Keep screenshots and the report
+        if: always()
+        uses: actions/upload-artifacts@v7
+        with:
+          name: smoke-report
+          path: | 
+            screenshots/
+            playwright-report/
+          retention-days: 14
+          
