@@ -14,7 +14,6 @@ form.addEventListener("submit", (event) => {
     email.focus();
     return;
   }
-
   confirmation.textContent = `Request received. We will email ${email.value} within one working day.`;
   confirmation.hidden = false;
 });
