@@ -24,7 +24,7 @@ test("booking confirms a valid request", async ({ page }) => {
   await page.getByLabel("Full name").fill("Ada Lovelace");
   await page.getByLabel("Email").fill("ada@example.com");
   await page.getByLabel("Reason").selectOption("checkup")
-  await page.getByRole("button"), { name: "Request appointment" }).click();
+  await page.getByRole("button", { name: "Request appointment" }).click();
   await expect(page.getByRole("status")).toContainText("Request received");
   await page.screenshot({ path: "screenshots/book-confirmed.png" });
 });
