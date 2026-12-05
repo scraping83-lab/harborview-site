@@ -5,9 +5,9 @@ test("home shows the clinic name and the three services", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1})).toContainText("Harborview Clinic");
   await expect(page.locator(".service-card")).toHaveCount(3);
-  await page.screenshot({ path: "screenshots/home.png" fullPage: true });
+  await page.screenshot({ path: "screenshots/home.png", fullPage: true });
 });
-test("the services page lists each services", async ({ page }) => {
+test("the services page lists each service", async ({ page }) => {
   await page.goto("/services.html");
   await expect(page.getByRole("heading", {level: 2 })).toHaveCount(3);
 });
@@ -24,7 +24,7 @@ test("booking confirms a valid request", async ({ page }) => {
   await page.getByLabel("Full name").fill("Ada Lovelace");
   await page.getByLabel("Email").fill("ada@example.com");
   await page.getByLabel("Reason").selectOption("checkup")
-  await page.getByLabel("button"), { name: "Request appointment" }).click();
+  await page.getByRole("button"), { name: "Request appointment" }).click();
   await expect(page.getByRole("status")).toContainText("Request received");
   await page.screenshot({ path: "screenshots/book-confirmed.png" });
 });
