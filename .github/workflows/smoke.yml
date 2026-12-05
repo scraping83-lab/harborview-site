@@ -67,6 +67,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add screenshots
-          git commit -m "Refresh the sit screenshots [skip ci]" || echo "No visual changes"
+          git commit -m "Refresh the site screenshots [skip ci]" || echo "No visual changes"
           git push
     
