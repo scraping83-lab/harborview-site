@@ -47,4 +47,26 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v5
-          
+  nightly-snapshots:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Capture the live site
+        run: node scripts/snapshot.mjs "https://scraping83-lab.github.io/$GITHUB_REPOSITORY#*/}/"
+      - name: Commit the screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add screenshots
+          git commit -m "Refresh the sit screenshots [skip ci]" || echo "No visual changes"
+          git push
+    
